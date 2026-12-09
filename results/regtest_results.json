@@ -1,0 +1,205 @@
+{
+ "node": "/Satoshi:32.1.0/",
+ "chain": "regtest",
+ "experiments": [
+  {
+   "id": "E1",
+   "scheme": "P2WPKH",
+   "txid": "28188575a63e19a6a4b63169ae9486949442f744f1ab8d987b483e2a6b6f7fbc",
+   "n_in": 1,
+   "n_out": 2,
+   "weight": 561,
+   "vsize": 141,
+   "size": 222,
+   "basis": "measured on regtest (wallet-made, includes change output)"
+  },
+  {
+   "id": "E1",
+   "scheme": "P2TR key-path",
+   "txid": "0407a23d6953f3af07eb02e47201642d5c9b334c4b45f7b44365dc4b36d483ea",
+   "n_in": 1,
+   "n_out": 2,
+   "weight": 616,
+   "vsize": 154,
+   "size": 205,
+   "basis": "measured on regtest (wallet-made, includes change output)"
+  },
+  {
+   "id": "E2",
+   "alg": "ML-DSA-44",
+   "pk_bytes": 1312,
+   "sig_bytes": 2420,
+   "n_chunks": 8,
+   "script_bytes": 281,
+   "witness_items": 10,
+   "funding_txid": "4510fed661ba0bf7cb73f8f62ed7a146d97e2a24ab0ea479f7cbfb813ac60c05",
+   "weight": 4405,
+   "vsize": 1102,
+   "policy_testmempoolaccept": {
+    "allowed": false,
+    "reject_reason": "bad-witness-nonstandard"
+   },
+   "consensus_block_accepted": true,
+   "block": "715afdc6edb2f56b57b65b7a80a4de10d33a43fdebe8ca005cc697337b488d8c",
+   "negative_control_rejected": true,
+   "negative_control_error": "error code: -25\nerror message:\nTestBlockValidity failed: block-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation), input 0 of 502a568e16e76af"
+  },
+  {
+   "id": "E2",
+   "alg": "ML-DSA-65",
+   "pk_bytes": 1952,
+   "sig_bytes": 3309,
+   "n_chunks": 11,
+   "script_bytes": 386,
+   "witness_items": 13,
+   "funding_txid": "ad94c9321f091dc4bd1c016ed1b94346f614db40cf3f83aefa5bd3a0e29e9105",
+   "weight": 6046,
+   "vsize": 1512,
+   "policy_testmempoolaccept": {
+    "allowed": false,
+    "reject_reason": "bad-witness-nonstandard"
+   },
+   "consensus_block_accepted": true,
+   "block": "0bbccc7bcf0bdab539d72e79e82e96e4a41dc82170061d34b0942678a25d9b7b",
+   "negative_control_rejected": true,
+   "negative_control_error": "error code: -25\nerror message:\nTestBlockValidity failed: block-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation), input 0 of 411d1a328635db1"
+  },
+  {
+   "id": "E2",
+   "alg": "Falcon-512",
+   "pk_bytes": 897,
+   "sig_bytes": 654,
+   "n_chunks": 4,
+   "script_bytes": 141,
+   "witness_items": 6,
+   "funding_txid": "6330d95df800c984a4439a2a3b38594c63f83e8f41a58f05bb957bcb8c0f9f38",
+   "weight": 2068,
+   "vsize": 517,
+   "policy_testmempoolaccept": {
+    "allowed": false,
+    "reject_reason": "bad-witness-nonstandard"
+   },
+   "consensus_block_accepted": true,
+   "block": "518d432fa5b6a2deb3cf891ced4fb81e371ebee8576af76cb229038733cda6cc",
+   "negative_control_rejected": true,
+   "negative_control_error": "error code: -25\nerror message:\nTestBlockValidity failed: block-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation), input 0 of dfc89c6ba4d7629"
+  },
+  {
+   "id": "E2",
+   "alg": "SLH_DSA_PURE_SHA2_128S",
+   "pk_bytes": 32,
+   "sig_bytes": 7856,
+   "n_chunks": 17,
+   "script_bytes": 596,
+   "witness_items": 19,
+   "funding_txid": "6ec440ed2944609ec3596de3533a5950b9034191e1bf65689db19f24c59441b5",
+   "weight": 8899,
+   "vsize": 2225,
+   "policy_testmempoolaccept": {
+    "allowed": false,
+    "reject_reason": "bad-witness-nonstandard"
+   },
+   "consensus_block_accepted": true,
+   "block": "5f3c5aa2f117e5d5ae926396465fac8a621712d3a0e2fb40b7a68ea17d811cef",
+   "negative_control_rejected": true,
+   "negative_control_error": "error code: -25\nerror message:\nTestBlockValidity failed: block-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation), input 0 of edca973fe85c3c5"
+  },
+  {
+   "id": "E2",
+   "alg": "SLH_DSA_PURE_SHA2_128F",
+   "pk_bytes": 32,
+   "sig_bytes": 17088,
+   "n_chunks": 34,
+   "script_bytes": 1191,
+   "witness_items": 36,
+   "funding_txid": "cd43890c400cc1132c6a310d915779d23cb15236816989f7de068625643fe9d8",
+   "weight": 18779,
+   "vsize": 4695,
+   "policy_testmempoolaccept": {
+    "allowed": false,
+    "reject_reason": "bad-witness-nonstandard"
+   },
+   "consensus_block_accepted": true,
+   "block": "50cf010a77f4b0b943d8b63a3001bda61d62996161138fad770bfc9c8f001cdd",
+   "negative_control_rejected": true,
+   "negative_control_error": "error code: -25\nerror message:\nTestBlockValidity failed: block-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation), input 0 of a07257165353f95"
+  },
+  {
+   "id": "E2",
+   "alg": "XMSS-SHA2_10_256",
+   "pk_bytes": 68,
+   "sig_bytes": 2500,
+   "n_chunks": 6,
+   "script_bytes": 211,
+   "witness_items": 8,
+   "funding_txid": "c89a94f0b66f080cc967919de099c46250ce6d31116be0745dd256ab95cd85f0",
+   "weight": 3161,
+   "vsize": 791,
+   "policy_testmempoolaccept": {
+    "allowed": false,
+    "reject_reason": "bad-witness-nonstandard"
+   },
+   "consensus_block_accepted": true,
+   "block": "35f9ee8b32b7643c54304a0cb3b6db3ed39aaa5097e52cd50b9b7a30cd428118",
+   "negative_control_rejected": true,
+   "negative_control_error": "error code: -25\nerror message:\nTestBlockValidity failed: block-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation), input 0 of d223670f5cb0ccb"
+  },
+  {
+   "id": "E2",
+   "alg": "LMS_SHA256_H10_W4",
+   "pk_bytes": 60,
+   "sig_bytes": 2512,
+   "n_chunks": 6,
+   "script_bytes": 211,
+   "witness_items": 8,
+   "funding_txid": "fa9fca4cee6cce7f867b7fba83137b820fd56eefead4651b1f272743fc86c4b1",
+   "weight": 3165,
+   "vsize": 792,
+   "policy_testmempoolaccept": {
+    "allowed": false,
+    "reject_reason": "bad-witness-nonstandard"
+   },
+   "consensus_block_accepted": true,
+   "block": "6a247409f95fe1efff62ceb78b8055a382104f215a79f4bc057f697d0b76daf5",
+   "negative_control_rejected": true,
+   "negative_control_error": "error code: -25\nerror message:\nTestBlockValidity failed: block-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation), input 0 of 7576a783f7bf9c9"
+  },
+  {
+   "id": "E3",
+   "item_bytes": 80,
+   "policy_allowed": true,
+   "policy_reason": null,
+   "consensus_ok": true
+  },
+  {
+   "id": "E3",
+   "item_bytes": 81,
+   "policy_allowed": false,
+   "policy_reason": "bad-witness-nonstandard",
+   "consensus_ok": true
+  },
+  {
+   "id": "E3",
+   "item_bytes": 100,
+   "policy_allowed": false,
+   "policy_reason": "bad-witness-nonstandard",
+   "consensus_ok": true
+  },
+  {
+   "id": "E3",
+   "item_bytes": 520,
+   "policy_allowed": false,
+   "policy_reason": "bad-witness-nonstandard",
+   "consensus_ok": true
+  },
+  {
+   "id": "E3",
+   "item_bytes": 521,
+   "policy_allowed": false,
+   "policy_reason": "bad-witness-nonstandard",
+   "consensus_ok": false,
+   "consensus_error": "error code: -25\nerror message:\nTestBlockValidity failed: block-script-verify-flag-failed (Push value size limit exceeded), input 0 of fd01000ed07f066cef5c3697f2"
+  }
+ ],
+ "failures": []
+}
