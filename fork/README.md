@@ -1,0 +1,2 @@
+LOCAL-ONLY research fork. Not pushed. Base: bitcoin/bitcoin tag v32.1 (f0de87f0). Apply 0001-*.patch, configure with -DCMAKE_CXX_FLAGS="-DQBL_PQ_FORK -I<liboqs>/include" -DCMAKE_CXX_STANDARD_LIBRARIES="<liboqs.a> <libcrypto.so>" -DBUILD_KERNEL_LIB=ON (+ others OFF), build target bitcoinkernel, then compile kernel_pq_test.c and run on cases.txt (python3 gen_pq_cases.py regenerates). Boost headers only; libevent not needed for the kernel library.
+Limits: message not bound to sighash; no validation-weight charge; research only, never for real funds.

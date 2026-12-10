@@ -1,0 +1,6 @@
+# DoS and weight implications (MODEL from MEASURED per-op times; results/dos_model.json, scripts/dos_model.py)
+Worst-case block filled with 1-in/2-out spends of one scheme, single thread, no batch verification, signature-verify only.
+Key results (this 1-vCPU VM): ML-DSA-44 12.4 ms/block, Falcon-512 56.6 ms, SLH-DSA-128s 145.6 ms, LMS H5_W8 802 ms, XMSS-SHAKE-H10 559 ms, all-Schnorr block 212 ms (libsecp256k1 32.7 us/verify, no batching).
+Reading: because PQ spends are heavy in weight, a full block holds far fewer of them, so lattice schemes cost LESS verification time per block than today's Schnorr worst case. Expensive per byte: LMS/XMSS with large Winternitz or hash-heavy verify, SLH-DSA-fast. Weight (block space), not CPU, is the dominant constraint for lattice and SLH-DSA schemes.
+Measured in the fork: full tapscript script verification of the ML-DSA-44 spend (commitment check + opcode) median 32-33 us, p95 35-36 us (results/fork_throughput.txt, 3 x 2000 runs). Invalid-signature verification costs the same, so no cheap-failure asymmetry was seen for ML-DSA-44.
+Not covered: sigops-style limits, mempool package/relay amplification, signature caching, parallel block validation, quadratic hashing, mining of oversize witness.

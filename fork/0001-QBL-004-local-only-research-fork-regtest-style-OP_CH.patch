@@ -1,0 +1,71 @@
+From 45d3d755d9693f5601752c17b3a5e6c5b6af6002 Mon Sep 17 00:00:00 2001
+From: qbl004 <lab@local>
+Date: Thu, 10 Dec 2026 02:05:47 +0100
+Subject: [PATCH] QBL-004 local-only research fork: regtest-style OP_CHECKSIGPQ
+ prototype (OP_NOP10 in tapscript, ML-DSA-44 via liboqs), compile flag
+ QBL_PQ_FORK
+
+---
+ src/script/interpreter.cpp | 36 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+
+diff --git a/src/script/interpreter.cpp b/src/script/interpreter.cpp
+index 98b16ec..7cba3ce 100644
+--- a/src/script/interpreter.cpp
++++ b/src/script/interpreter.cpp
+@@ -4,6 +4,9 @@
+ // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+ 
+ #include <script/interpreter.h>
++#ifdef QBL_PQ_FORK
++#include <oqs/oqs.h>
++#endif
+ 
+ #include <crypto/ripemd160.h>
+ #include <crypto/sha1.h>
+@@ -602,9 +605,42 @@ bool EvalScript(std::vector<std::vector<unsigned char> >& stack, const CScript&
+                     break;
+                 }
+ 
++#ifdef QBL_PQ_FORK
++                // QBL-004 LOCAL RESEARCH FORK ONLY. NOT a consensus proposal. Repurposes OP_NOP10 in tapscript as
++                // OP_CHECKSIGPQ (ML-DSA-44 via liboqs). Stack (bottom->top): msg32 | sigchunk*k | pkchunk*j | k | j.
++                // Chunks are each <=520 B (tapscript element limit) and are concatenated. Pushes 1 on valid, 0 otherwise.
++                // LIMITATION: msg is a stack item, NOT the transaction sighash, so this proves the verification path
++                // and cost only; it is not transaction authorisation.
++                case OP_NOP10:
++                if (sigversion == SigVersion::TAPSCRIPT) {
++                    if (stack.size() < 2) return set_error(serror, SCRIPT_ERR_INVALID_STACK_OPERATION);
++                    const int64_t j = CScriptNum(stacktop(-1), true).getint();
++                    const int64_t k = CScriptNum(stacktop(-2), true).getint();
++                    if (j < 0 || k < 0 || j > 4 || k > 6 || (size_t)(2 + j + k + 1) > stack.size())
++                        return set_error(serror, SCRIPT_ERR_INVALID_STACK_OPERATION);
++                    valtype pk, sig;
++                    for (int64_t i = 0; i < j; ++i) { const valtype& c = stacktop(-3 - (int)(j - 1 - i)); pk.insert(pk.end(), c.begin(), c.end()); }
++                    for (int64_t i = 0; i < k; ++i) { const valtype& c = stacktop(-3 - (int)j - (int)(k - 1 - i)); sig.insert(sig.end(), c.begin(), c.end()); }
++                    const valtype msg = stacktop(-3 - (int)j - (int)k);
++                    bool ok = false;
++                    OQS_SIG* o = OQS_SIG_new("ML-DSA-44");
++                    if (o && msg.size() == 32 && pk.size() == o->length_public_key && sig.size() == o->length_signature) {
++                        ok = OQS_SIG_verify(o, msg.data(), msg.size(), sig.data(), sig.size(), pk.data()) == OQS_SUCCESS;
++                    }
++                    if (o) OQS_SIG_free(o);
++                    for (int64_t i = 0; i < 3 + j + k; ++i) popstack(stack);
++                    stack.push_back(ok ? vchTrue : vchFalse);
++                    break;
++                }
++                [[fallthrough]];
++                case OP_NOP1: case OP_NOP4: case OP_NOP5:
++                case OP_NOP6: case OP_NOP7: case OP_NOP8: case OP_NOP9:
++                {
++#else
+                 case OP_NOP1: case OP_NOP4: case OP_NOP5:
+                 case OP_NOP6: case OP_NOP7: case OP_NOP8: case OP_NOP9: case OP_NOP10:
+                 {
++#endif
+                     if (flags & SCRIPT_VERIFY_DISCOURAGE_UPGRADABLE_NOPS)
+                         return set_error(serror, SCRIPT_ERR_DISCOURAGE_UPGRADABLE_NOPS);
+                 }
+-- 
+2.34.1
+

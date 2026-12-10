@@ -1,0 +1,5 @@
+valid: verify=1 status=0 (tx_parse=ok)
+tampered_sig: verify=0 status=0 (tx_parse=ok)
+wrong_msg: verify=0 status=0 (tx_parse=ok)
+truncated_pk: verify=0 status=0 (tx_parse=ok)
+45d3d755d9693f5601752c17b3a5e6c5b6af6002

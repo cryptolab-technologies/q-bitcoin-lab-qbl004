@@ -37,12 +37,12 @@ try:
     for _ in range(N):
         t=time.perf_counter(); sig=k.sign(msg,ec.ECDSA(hashes.SHA256())); ts.append((time.perf_counter()-t)*1e6)
         t=time.perf_counter(); k.public_key().verify(sig,msg,ec.ECDSA(hashes.SHA256())); tv.append((time.perf_counter()-t)*1e6)
-    rows.append({"alg":"ECDSA-secp256k1 (OpenSSL via python-cryptography %s; reference only, not libsecp256k1)"%cryptography.__version__,"kind":"classical-reference","pk_bytes":33,"sk_bytes":32,"sig_bytes":"64 (compact) / 70-72 (DER)","sign_us_median":statistics.median(ts),"verify_us_median":statistics.median(tv),"iters":N,"maxrss_kb":None})
+    rows.append({"alg":"ECDSA-secp256k1 (OpenSSL via python-cryptography %s; reference only, superseded by libsecp256k1 baseline)"%cryptography.__version__,"kind":"classical-reference","pk_bytes":33,"sk_bytes":32,"sig_bytes":"64 (compact) / 70-72 (DER)","sign_us_median":statistics.median(ts),"verify_us_median":statistics.median(tv),"iters":N,"maxrss_kb":None})
 except Exception as e:
     failures.append({"alg":"ECDSA-reference","error":repr(e)})
 for r in rows:
     if isinstance(r.get("maxrss_kb"),int): r["rss_over_floor_kb"]=r["maxrss_kb"]-floor
-env={"host":platform.platform(),"cpu":[l.split(":")[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")][0],"vcpus":os.cpu_count(),"liboqs":"0.18.0-dev, git e4d6d6ccb7b79a4e33343a7e0f6ba2cc4e343c0a (main branch snapshot, no release tag; built Release, OpenSSL off, AVX2 impls where present)","floor_rss_kb":floor,"timing":"median of per-op wall-clock (CLOCK_MONOTONIC) in a single thread; virtualized cloud host, expect noise","date":time.strftime("%Y-%m-%d %H:%M:%S %z")}
+env={"host":platform.platform(),"cpu":[l.split(":")[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")][0],"vcpus":os.cpu_count(),"liboqs":"0.18.0-dev, git e4d6d6ccb7b79a4e33343a7e0f6ba2cc4e343c0a (main branch snapshot, no release tag; built Release, OpenSSL ON, XMSS+LMS ON, KEY_SIG_GEN ON, AVX2 impls where present)","floor_rss_kb":floor,"timing":"median of per-op wall-clock (CLOCK_MONOTONIC) in a single thread; virtualized cloud host, expect noise","date":time.strftime("%Y-%m-%d %H:%M:%S %z")}
 json.dump({"env":env,"results":rows,"failures_or_skips":failures},open(os.path.join(ROOT,"results/bench_pq.json"),"w"),indent=1)
 with open(os.path.join(ROOT,"results/bench_pq.csv"),"w") as f:
     f.write("alg,kind,pk_bytes,sk_bytes,sig_bytes,keygen_us,sign_us_median,verify_us_median,iters,max_sigs,maxrss_kb,rss_over_floor_kb\n")

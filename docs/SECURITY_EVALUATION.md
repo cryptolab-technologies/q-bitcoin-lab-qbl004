@@ -15,3 +15,9 @@ Findings that are MEASURED on regtest:
 - A script that only checks SHA256 of witness chunks accepts the right data and rejects a one-bit change (negative control), but verifies **no PQ signature**.
 
 Replay/malleability, DoS and resource exhaustion (THEORY, to be tested next cycle): PQ verify costs differ by 10x (ML-DSA 16 us vs SLH-DSA-128f 1.1 ms vs ECDSA via OpenSSL 231 us); Tapscript's sigop budget (50 weight units per sig op in BIP-342, constant in script.h) would need a PQ-specific cost model. Not evaluated.
+
+## Cycle 2 security review (self-review by the builder; NOT independent)
+1. Fork opcode OP_CHECKSIGPQ (fork/0001-*.patch): (a) message is a stack item, so a valid signature over an attacker-chosen message passes: no transaction binding, any output can be redirected. Must bind to the tapscript sighash before any claim of authorisation. (b) No validation-weight charge: unbounded verification per witness byte. (c) Chunk concatenation caps (k<=6, j<=4) are ad hoc; sizes are checked exactly against ML-DSA-44 lengths before liboqs is called. (d) CScriptNum parse of j,k uses minimal encoding, errors surface as script failure; no fuzzing done. (e) liboqs is a main-branch snapshot, not a release, and is not constant-time audited here.
+2. Stateful schemes: one-time-key reuse after backup restore is the core wallet hazard; the Lamport simulation shows a single reuse leaks ~75% of preimages and grinding cost falls from 2^106 (2 sigs) to 2^49 (3 sigs) attempts. This is a stand-in, not a result about SHRINCS/LMS/XMSS. SHRINCS spec forbids restoring counters and mandates the stateless path.
+3. Operational: all keys synthetic; no network node was run; build used unpinned third-party apt packages (libssl-dev 3.0.2-0ubuntu1.31, libboost1.74-dev) extracted without root; SHA256 of downloads not recorded.
+4. Not reviewed: side channels, hybrid signature composition, HD derivation, DoS via mempool relay.

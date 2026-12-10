@@ -1,5 +1,5 @@
 {
- "_note": "QBL-004 benchmark config. Per-algorithm iteration counts chosen so each run finishes in seconds on 1 vCPU. Stateful algs with H>=16 (XMSS) / H>=20 (LMS) are skipped by default because keygen is minutes to hours on this host; they are recorded as SKIPPED, not omitted. First run attempt included LMS H10_W8 and H15_W4; H10_W8 keygen exceeded 110 s so the run was aborted and those moved to skipped (failed attempt preserved).",
+ "_note": "QBL-004 benchmark config. Per-algorithm iteration counts chosen so each run finishes in seconds on 1 vCPU. Stateful algs with H>=16 (XMSS) / H>=20 (LMS) are skipped by default because keygen is minutes to hours on this host; they are recorded as SKIPPED, not omitted. First run attempt included LMS H10_W8 and H15_W4; H10_W8 keygen exceeded 110 s so the run was aborted and those moved to skipped (failed attempt preserved). CYCLE 2: H10_W8 keygen measured 0.76 s with the OpenSSL-enabled build, so the cycle-1 abort reason was an artefact and is withdrawn; H10_W8 and H15_W4 now run. Build flags: OQS_USE_OPENSSL=ON, XMSS/LMS ON, OQS_HAZARDOUS_EXPERIMENTAL_ENABLE_SIG_STFL_KEY_SIG_GEN=ON.",
  "stateless": {
   "ML-DSA-44": 200,
   "ML-DSA-65": 200,
@@ -28,15 +28,15 @@
   "XMSS-SHAKE_10_256": 100,
   "LMS_SHA256_H5_W4": 30,
   "LMS_SHA256_H5_W8": 30,
-  "LMS_SHA256_H10_W4": 100
+  "LMS_SHA256_H10_W4": 100,
+  "LMS_SHA256_H10_W8": 5,
+  "LMS_SHA256_H15_W4": 3
  },
  "skipped_stateful": [
   "XMSS-SHA2_16_256",
   "XMSS-SHA2_20_256",
   "LMS_SHA256_H20_W8",
-  "LMS_SHA256_H25_W8",
-  "LMS_SHA256_H10_W8 (keygen >110 s observed, aborted)",
-  "LMS_SHA256_H15_W4 (not attempted after H10_W8 keygen cost)"
+  "LMS_SHA256_H25_W8"
  ],
  "tx_message_bytes": 32
 }

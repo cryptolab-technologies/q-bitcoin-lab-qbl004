@@ -1,0 +1,6 @@
+valid: N=2000 verify_script_us median=31.9 p95=34.8 min=31.1 max=49.5
+tampered_sig: N=2000 verify_script_us median=31.9 p95=35.6 min=31.3 max=128.0
+valid: N=2000 verify_script_us median=32.8 p95=36.0 min=31.6 max=80.1
+tampered_sig: N=2000 verify_script_us median=32.5 p95=36.5 min=31.7 max=59.3
+valid: N=2000 verify_script_us median=32.8 p95=35.3 min=31.5 max=130.4
+tampered_sig: N=2000 verify_script_us median=32.5 p95=36.2 min=31.9 max=71.5

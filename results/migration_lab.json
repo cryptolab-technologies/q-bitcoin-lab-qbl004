@@ -1,0 +1,22 @@
+{
+ "type": "SIMULATION (Lamport stand-in)",
+ "trials": 20,
+ "mean_fraction_of_preimages_revealed": 0.75625,
+ "empirical_forge_success_per_random_message": 0.0,
+ "analytic_forge_prob_per_random_message_log2": -106.24959981538402,
+ "note": "A single reuse reveals ~75% of preimages but a forgery on a RANDOM digest needs all 256 positions, so one reuse is not an immediate break (log2 p = -106). An attacker choosing messages by grinding, or multiple reuses, does better; each further reuse raises coverage. Do not read this as safety margin for WOTS+C/LMS/XMSS: their reuse failure was not simulated.",
+ "recovery_policy_cost": {
+  "source": "SHRINCS draft spec sizes (SHRINCS/shrincs-bip SHRINCS.md)",
+  "stateful_sig_bytes": "548-4619",
+  "stateless_fallback_sig_bytes": 5777,
+  "rule": "restore from backup => MUST use stateless path; tx weight then ~ SLH-class (see txsize_model)"
+ },
+ "grinding_cost_log2_attempts_by_signatures_under_same_index": {
+  "2": 106.2,
+  "3": 49.3,
+  "4": 23.8,
+  "6": 5.8,
+  "8": 1.4,
+  "16": 0.0
+ }
+}

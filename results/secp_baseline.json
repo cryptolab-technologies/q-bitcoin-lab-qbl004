@@ -1,0 +1,1 @@
+{"host":"1 vCPU AMD EPYC 9655 VM","lib":"libsecp256k1 master 813a75ea98aa5fde3956951114bdab0000e7d66d (2026-12-05), Release","iters":500,"ecdsa":{"sign_us_median":28.6,"sign_us_p95":31.7,"verify_us_median":31.6,"verify_us_p95":35.3},"schnorr_bip340":{"sign_us_median":20.5,"sign_us_p95":20.8,"verify_us_median":32.7,"verify_us_p95":36.2},"status":"MEASURED, single run, shared VM"}
